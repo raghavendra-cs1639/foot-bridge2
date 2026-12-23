@@ -5,13 +5,23 @@ require('dotenv').config();
 
 async function initDatabase() {
   const schemaPath = path.join(__dirname, '..', 'schema.sql');
-  const sql = fs.readFileSync(schemaPath, 'utf8');
+  const dbName = process.env.DB_NAME || 'foodbridge_db';
+  const useSsl = String(process.env.DB_SSL || '').toLowerCase() === 'true';
+
+  let sql = fs.readFileSync(schemaPath, 'utf8');
+  if (dbName !== 'foodbridge_db') {
+    sql = sql
+      .replace(/CREATE DATABASE IF NOT EXISTS foodbridge_db[\s\S]*?;/i, '')
+      .replace(/USE foodbridge_db;/i, `USE \`${dbName.replace(/`/g, '')}\`;`);
+  }
 
   const connection = await mysql.createConnection({
     host: process.env.DB_HOST || '127.0.0.1',
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
+    ...(dbName !== 'foodbridge_db' ? { database: dbName } : {}),
+    ...(useSsl ? { ssl: { rejectUnauthorized: false } } : {}),
     multipleStatements: true
   });
 

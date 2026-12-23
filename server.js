@@ -20,6 +20,10 @@ const app = express();
 const PORT = Number(process.env.PORT || 3000);
 const sessionStore = new MySQLSessionStore(pool);
 
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 // Basic security headers without external dependencies
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
