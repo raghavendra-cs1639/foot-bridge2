@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <div class="dash-layout">
+    <aside class="sidebar" id="sidebar">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/>
+          </svg>
+        </span>
+        <span data-i18n="brand_name">FoodBridge</span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-btn active" data-tab="usersTab" data-i18n="admin_tab_users">Manage Users</button>
+        <button type="button" class="sidebar-btn" data-tab="donationsTab" data-i18n="admin_tab_donations">All Donations</button>
+        <button type="button" class="sidebar-btn" data-tab="requestsTab" data-i18n="admin_tab_requests">All Requests</button>
+        <button type="button" class="sidebar-btn" data-tab="logsTab" data-i18n="admin_tab_logs">Platform Logs &amp; Messages</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <strong id="sidebarUserName">Administrator</strong>
+          <span id="sidebarUserMeta">FoodBridge Admin</span>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" style="width:100%;" data-i18n="profile_logout">Logout</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="btn btn-outline btn-sm mobile-menu-btn" id="mobileMenuBtn" data-i18n="nav_menu">Menu</button>
+          <div>
+            <h1 id="welcomeHeading" data-i18n="admin_dash_title">Admin Control Panel</h1>
+            <p data-i18n="admin_sub">Monitor users, food donations, NGO requests, and platform impact.</p>
+          </div>
+        </div>
+        <div class="dash-topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="refreshAdminBtn" data-i18n="admin_refresh_all">Refresh All</button>
+          <div id="dashHeaderControls"></div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <section class="stats-grid">
+          <div class="stat-card accent"><span data-i18n="admin_stat_users">Registered Users</span><strong id="statTotalUsers">0</strong></div>
+          <div class="stat-card"><span data-i18n="admin_stat_donors">Total Donors</span><strong id="statTotalDonors">0</strong></div>
+          <div class="stat-card"><span data-i18n="admin_stat_ngos">Total NGOs</span><strong id="statTotalNgos">0</strong></div>
+          <div class="stat-card"><span data-i18n="admin_stat_donations">Total Donations</span><strong id="statTotalDonations">0</strong></div>
+          <div class="stat-card"><span data-i18n="admin_stat_pending">Pending / Active</span><strong id="statPendingDonations">0</strong></div>
+          <div class="stat-card"><span data-i18n="admin_stat_completed">Completed Donations</span><strong id="statCompletedDonations">0</strong></div>
+          <div class="stat-card"><span data-i18n="admin_stat_expired">Expired Donations</span><strong id="statExpiredDonations">0</strong></div>
+          <div class="stat-card accent"><span data-i18n="admin_stat_redistributed">Total Food Redistributed</span><strong id="statFoodRedistributed">0</strong></div>
+        </section>
+
+        <!-- Tab 1: Users -->
+        <section class="tab-section active" id="usersTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2 data-i18n="admin_tab_users">Manage Users</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="userRoleFilter">
+                  <option value="">All Roles</option>
+                  <option value="donor">Donors</option>
+                  <option value="ngo">NGOs</option>
+                </select>
+                <input type="text" id="userSearchInput" placeholder="Search name, email, city..." />
+                <button type="button" class="btn btn-primary btn-sm" id="filterUsersBtn" data-i18n="btn_filter">Filter</button>
+              </div>
+            </div>
+            <div id="adminUsersContainer"></div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Donations -->
+        <section class="tab-section" id="donationsTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2 data-i18n="admin_tab_donations">All Donations</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="donationStatusFilter">
+                  <option value="">All Statuses</option>
+                  <option value="Available">Available</option>
+                  <option value="Requested">Requested</option>
+                  <option value="Accepted">Accepted</option>
+                  <option value="Ready for Pickup">Ready for Pickup</option>
+                  <option value="Completed">Completed</option>
+                  <option value="Expired">Expired</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <input type="text" id="donationSearchInput" placeholder="Search food, donor, city..." />
+                <button type="button" class="btn btn-primary btn-sm" id="filterDonationsBtn" data-i18n="btn_filter">Filter</button>
+              </div>
+            </div>
+            <div id="adminDonationsContainer"></div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Requests -->
+        <section class="tab-section" id="requestsTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2 data-i18n="admin_tab_requests">All Requests</h2>
+            </div>
+            <div id="adminRequestsContainer"></div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Logs & Contact Messages -->
+        <section class="tab-section" id="logsTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2>Admin Activity Logs</h2>
+            </div>
+            <div id="adminLogsContainer"></div>
+          </div>
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2>Contact Us Inquiries</h2>
+            </div>
+            <div id="adminMessagesContainer"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

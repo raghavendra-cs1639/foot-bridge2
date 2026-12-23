@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodBridge – Smart Food Waste Redistribution Platform</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner" id="navInner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/>
+            <path d="M8 7l4-4 4 4"/>
+          </svg>
+        </span>
+        <span data-i18n="brand_name">FoodBridge</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="navToggle" data-i18n-aria="nav_toggle_label" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="/" class="active" data-i18n="nav_home">Home</a></li>
+        <li><a href="/about.html" data-i18n="nav_about">About Us</a></li>
+        <li><a href="/how-it-works.html" data-i18n="nav_how">How It Works</a></li>
+        <li><a href="/browse.html" data-i18n="nav_browse">Browse Food</a></li>
+        <li><a href="/contact.html" data-i18n="nav_contact">Contact Us</a></li>
+      </ul>
+
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Login</a>
+        <a href="/donor-register.html" class="btn btn-primary btn-sm" data-i18n="nav_get_started">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill" data-i18n="home_pill">India-Wide Food Sustainability Network</span>
+          <h1>
+            <span data-i18n="home_hero_title_1">Turn Surplus Food into</span>
+            <span data-i18n="home_hero_title_span">Nourishment</span><span data-i18n="home_hero_title_2">, Not Waste.</span>
+          </h1>
+          <p data-i18n="home_hero_desc">
+            FoodBridge connects restaurants, hotels, hostels, supermarkets, event organizers, and individuals
+            with verified NGOs across India’s cities, towns, and villages—ensuring edible surplus reaches
+            communities in need safely and on time.
+          </p>
+          <div class="hero-cta">
+            <a href="/donor-register.html" class="btn btn-primary btn-lg" data-i18n="home_cta_donate">Donate Food</a>
+            <a href="/browse.html" class="btn btn-outline btn-lg" data-i18n="home_cta_find">Find Food</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div>
+              <h3 style="margin:0;" data-i18n="home_impact_title">Live Platform Impact</h3>
+              <span style="font-size:0.84rem;color:var(--ink-subtle);" data-i18n="home_impact_sub">Real-time figures from MySQL</span>
+            </div>
+            <span class="badge badge-green" data-i18n="home_live_badge">Live</span>
+          </div>
+          <div class="hero-mini-grid">
+            <div class="mini-stat">
+              <strong id="statAvailable">-</strong>
+              <span data-i18n="home_stat_active">Active Listings</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="statCompleted">-</strong>
+              <span data-i18n="home_stat_completed">Completed Pickups</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="statRedistributed">-</strong>
+              <span data-i18n="home_stat_redistributed">Units Redistributed</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="statCities">-</strong>
+              <span data-i18n="home_stat_cities">Cities &amp; Towns</span>
+            </div>
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:0.88rem;color:var(--ink-muted);">
+            <span><span data-i18n="home_stat_donors">Registered Donors</span>: <strong id="statDonors">-</strong></span>
+            <span><span data-i18n="home_stat_ngos">Partner NGOs</span>: <strong id="statNgos">-</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="home_how_title">How FoodBridge Works</h2>
+          <p data-i18n="home_how_sub">A transparent, structured workflow from surplus listing to verified NGO delivery.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home_step1_title">1. Post Surplus Food</h3>
+            <p data-i18n="home_step1_desc">Donors add food details, quantity, preparation and expiry times, and pickup location across any Indian city, village, district, or PIN code.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home_step2_title">2. NGO Searches &amp; Requests</h3>
+            <p data-i18n="home_step2_desc">Registered NGOs filter listings by food category, city, district, state, or PIN code and request the exact quantity they can distribute.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home_step3_title">3. Accept, Prepare &amp; Confirm Receipt</h3>
+            <p data-i18n="home_step3_desc">Donors accept requests and mark food ready for pickup; NGOs confirm receipt once collected, keeping both dashboards in sync.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="home_featured_title">Featured Available Food Donations</h2>
+          <p data-i18n="home_featured_sub">Fresh surplus listings currently open for NGO requests across India.</p>
+        </div>
+        <div id="featuredGrid" class="grid-3">
+          <div class="loader-wrap" style="grid-column:1/-1;">
+            <div class="spinner"></div>
+            <span data-i18n="loading_donations">Loading available donations...</span>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:32px;">
+          <a href="/browse.html" class="btn btn-outline" data-i18n="home_browse_all">Browse All Available Donations</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="home_benefits_title">Benefits of Smart Food Redistribution</h2>
+          <p data-i18n="home_benefits_sub">Creating measurable environmental, community, and operational impact.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home_ben1_title">Zero Double-Allocation</h3>
+            <p data-i18n="home_ben1_desc">Database transactions prevent the same food quantity from being promised to multiple NGOs simultaneously.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home_ben2_title">Works Across All of India</h3>
+            <p data-i18n="home_ben2_desc">Flexible search by village, town, city, district, state, and 6-digit PIN code—not locked to metro areas.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20V10M18 20V4M6 20v-4"/>
+              </svg>
+            </div>
+            <h3 data-i18n="home_ben3_title">Reduce Landfill Emissions</h3>
+            <p data-i18n="home_ben3_desc">Diverting edible surplus away from landfills cuts methane emissions while nourishing underserved communities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 data-i18n="brand_name">FoodBridge</h4>
+          <p style="font-size:0.9rem;color:#94a3b8;margin:0;">
+            Smart Food Waste Redistribution Platform bridging food donors and NGOs across India.
+          </p>
+        </div>
+        <div>
+          <h4 data-i18n="nav_browse">Browse Food</h4>
+          <ul>
+            <li><a href="/" data-i18n="nav_home">Home</a></li>
+            <li><a href="/about.html" data-i18n="nav_about">About Us</a></li>
+            <li><a href="/how-it-works.html" data-i18n="nav_how">How It Works</a></li>
+            <li><a href="/browse.html" data-i18n="nav_browse">Browse Food</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="nav_get_started">Get Started</h4>
+          <ul>
+            <li><a href="/donor-register.html" data-i18n="login_reg_donor">Register as Donor</a></li>
+            <li><a href="/ngo-register.html" data-i18n="login_reg_ngo">Register as NGO</a></li>
+            <li><a href="/login.html" data-i18n="nav_login">Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="nav_contact">Contact Us</h4>
+          <ul>
+            <li>support@foodbridge.org</li>
+            <li>+91 80 4123 7890</li>
+            <li><a href="/contact.html" data-i18n="contact_send_btn">Send Message</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 FoodBridge Platform</span>
+        <span>Zero Food Waste Initiative</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    let featuredCache = [];
+
+    function renderFeaturedCards() {
+      const grid = document.getElementById('featuredGrid');
+      if (!featuredCache.length) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <h3>${FoodBridge.escapeHtml(FoodBridge.t('home_no_featured_title'))}</h3>
+            <p>${FoodBridge.escapeHtml(FoodBridge.t('home_no_featured_desc'))}</p>
+            <a href="/donor-register.html" class="btn btn-primary" style="margin-top:12px;">${FoodBridge.escapeHtml(FoodBridge.t('home_cta_donate'))}</a>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = featuredCache
+        .map((d) => {
+          const imgHtml = d.image_path
+            ? `<img src="${FoodBridge.escapeHtml(d.image_path)}" alt="${FoodBridge.escapeHtml(d.food_name)}" />`
+            : `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11h18M5 11v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+          return `
+            <article class="donation-card">
+              <div class="donation-thumb">${imgHtml}</div>
+              <div class="donation-body">
+                <div class="donation-meta">
+                  <span class="badge badge-green">${FoodBridge.escapeHtml(FoodBridge.translateCategory(d.category))}</span>
+                  <span class="badge badge-blue">${FoodBridge.escapeHtml(d.quantity_available)} ${FoodBridge.escapeHtml(FoodBridge.translateUnit(d.quantity_unit))} ${FoodBridge.escapeHtml(FoodBridge.t('ngo_left'))}</span>
+                </div>
+                <h3 class="donation-title">${FoodBridge.escapeHtml(d.food_name)}</h3>
+                <ul class="donation-info-list">
+                  <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('col_donor_name'))}:</strong> ${FoodBridge.escapeHtml(d.donor_name)}</li>
+                  <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('col_location'))}:</strong> ${FoodBridge.escapeHtml(FoodBridge.formatLocation(d))}</li>
+                  <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('expires_label'))}:</strong> ${FoodBridge.escapeHtml(FoodBridge.formatDateTime(d.expires_at))}</li>
+                </ul>
+                <div class="donation-actions">
+                  <a href="/browse.html" class="btn btn-outline btn-sm" style="width:100%;">${FoodBridge.escapeHtml(FoodBridge.t('home_view_on_browse'))}</a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await FoodBridge.initPublicNavbar();
+
+      window.addEventListener('foodbridge:language-changed', () => {
+        renderFeaturedCards();
+      });
+
+      try {
+        const res = await FoodBridge.apiFetch('/api/public/stats');
+        const s = res.data.stats;
+        document.getElementById('statAvailable').textContent = s.availableDonations;
+        document.getElementById('statCompleted').textContent = s.completedDonations;
+        document.getElementById('statRedistributed').textContent = s.totalFoodRedistributed;
+        document.getElementById('statCities').textContent = s.citiesCovered;
+        document.getElementById('statDonors').textContent = s.totalDonors;
+        document.getElementById('statNgos').textContent = s.totalNgos;
+      } catch {
+        ['statAvailable', 'statCompleted', 'statRedistributed', 'statCities', 'statDonors', 'statNgos'].forEach(
+          (id) => (document.getElementById(id).textContent = '0')
+        );
+      }
+
+      const grid = document.getElementById('featuredGrid');
+      try {
+        const res = await FoodBridge.apiFetch('/api/public/featured-donations');
+        featuredCache = res.data.donations;
+        renderFeaturedCards();
+      } catch (err) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p>${FoodBridge.escapeHtml(err.message)}</p></div>`;
+      }
+    });
+  </script>
+</body>
+</html>

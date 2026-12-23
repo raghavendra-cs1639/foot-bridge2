@@ -1,0 +1,30 @@
+{
+  "name": "foodbridge",
+  "version": "1.0.0",
+  "description": "FoodBridge - Smart Food Waste Redistribution Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "init-db": "node scripts/initDb.js",
+    "migrate-db": "node scripts/migrateDb.js",
+    "seed-admin": "node scripts/createAdmin.js"
+  },
+  "keywords": [
+    "foodbridge",
+    "food-waste",
+    "redistribution",
+    "express",
+    "mysql2"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "multer": "^2.0.0",
+    "mysql2": "^3.12.0",
+    "nodemailer": "^10.6.7"
+  }
+}

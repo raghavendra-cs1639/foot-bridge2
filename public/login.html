@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner" id="navInner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/><path d="M8 7l4-4 4 4"/>
+          </svg>
+        </span>
+        <span data-i18n="brand_name">FoodBridge</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" data-i18n-aria="nav_toggle_label" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" data-i18n="nav_home">Home</a></li>
+        <li><a href="/about.html" data-i18n="nav_about">About Us</a></li>
+        <li><a href="/how-it-works.html" data-i18n="nav_how">How It Works</a></li>
+        <li><a href="/browse.html" data-i18n="nav_browse">Browse Food</a></li>
+        <li><a href="/contact.html" data-i18n="nav_contact">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/donor-register.html" class="btn btn-outline btn-sm" data-i18n="nav_donor_signup">Donor Sign Up</a>
+        <a href="/ngo-register.html" class="btn btn-primary btn-sm" data-i18n="nav_ngo_signup">NGO Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div id="loginPanel">
+        <h1 style="margin:0 0 6px;font-size:1.6rem;" data-i18n="login_title">Welcome Back</h1>
+        <p style="margin:0 0 18px;color:var(--ink-muted);" data-i18n="login_subtitle">Log in to access your Donor, NGO, or Admin dashboard.</p>
+
+        <div id="authError" class="form-error"></div>
+        <div id="authSuccess" class="form-success"></div>
+
+        <form id="loginForm" class="form-grid" style="grid-template-columns:1fr;">
+          <div class="form-group">
+            <label for="loginEmail"><span data-i18n="login_email_label">Email Address</span> <span class="required">*</span></label>
+            <input type="email" id="loginEmail" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <label for="loginPassword"><span data-i18n="login_password_label">FoodBridge Password</span> <span class="required">*</span></label>
+              <a href="/forgot-password.html" style="font-size:0.84rem;color:var(--primary);font-weight:600;" data-i18n="login_forgot_link">Forgot Password?</a>
+            </div>
+            <input type="password" id="loginPassword" autocomplete="current-password" required placeholder="••••••••" />
+            <small style="color:var(--ink-subtle);font-size:0.78rem;" data-i18n="login_password_note">Enter your dedicated FoodBridge password (never your Gmail/email account password).</small>
+          </div>
+          <div class="form-group">
+            <button type="submit" id="loginBtn" class="btn btn-primary btn-lg" data-i18n="login_btn">Log In</button>
+          </div>
+        </form>
+
+        <div id="unverifiedActionBox" style="display:none;margin-top:12px;">
+          <button type="button" id="openVerifyFromLoginBtn" class="btn btn-outline btn-sm" style="width:100%;" data-i18n="login_verify_now_btn">Verify Email with OTP</button>
+        </div>
+
+        <p style="margin:20px 0 0;font-size:0.9rem;color:var(--ink-muted);text-align:center;">
+          <span data-i18n="login_new_here">New to FoodBridge?</span>
+          <a href="/donor-register.html" style="color:var(--primary);font-weight:700;" data-i18n="login_reg_donor">Register as Donor</a>
+          &middot;
+          <a href="/ngo-register.html" style="color:var(--primary);font-weight:700;" data-i18n="login_reg_ngo">Register as NGO</a>
+        </p>
+      </div>
+
+      <!-- Email OTP Verification Panel (when unverified user logs in) -->
+      <div id="otpVerifyPanel" style="display:none;">
+        <h1 style="margin:0 0 6px;font-size:1.5rem;" data-i18n="otp_title">Verify Your Email Address</h1>
+        <p id="otpSubtitle" style="margin:0 0 18px;color:var(--ink-muted);font-size:0.92rem;"></p>
+
+        <div id="otpError" class="form-error"></div>
+        <div id="otpSuccess" class="form-success"></div>
+
+        <form id="verifyOtpForm" class="form-grid" style="grid-template-columns:1fr;">
+          <input type="hidden" id="otpEmail" />
+          <div class="form-group">
+            <label for="otpCode"><span data-i18n="otp_label">6-Digit Verification OTP</span> <span class="required">*</span></label>
+            <input type="text" id="otpCode" maxlength="6" pattern="\d{6}" inputmode="numeric" required data-i18n-placeholder="otp_placeholder" placeholder="Enter 6-digit OTP" style="font-size:1.25rem;letter-spacing:0.25em;text-align:center;" />
+          </div>
+          <div class="form-group">
+            <button type="submit" id="verifyOtpBtn" class="btn btn-primary btn-lg" data-i18n="otp_verify_btn">Verify &amp; Activate Account</button>
+          </div>
+        </form>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;">
+          <button type="button" id="resendOtpBtn" class="btn btn-outline btn-sm" data-i18n="otp_resend_btn">Resend OTP</button>
+          <button type="button" id="backToLoginBtn" class="btn btn-ghost btn-sm" data-i18n="fp_back_to_login">Back to Login</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

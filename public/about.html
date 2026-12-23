@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner" id="navInner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/><path d="M8 7l4-4 4 4"/>
+          </svg>
+        </span>
+        <span data-i18n="brand_name">FoodBridge</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" data-i18n-aria="nav_toggle_label" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" data-i18n="nav_home">Home</a></li>
+        <li><a href="/about.html" class="active" data-i18n="nav_about">About Us</a></li>
+        <li><a href="/how-it-works.html" data-i18n="nav_how">How It Works</a></li>
+        <li><a href="/browse.html" data-i18n="nav_browse">Browse Food</a></li>
+        <li><a href="/contact.html" data-i18n="nav_contact">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Login</a>
+        <a href="/donor-register.html" class="btn btn-primary btn-sm" data-i18n="nav_get_started">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1 data-i18n="about_banner_title">About FoodBridge</h1>
+      <p data-i18n="about_banner_sub">Building a reliable, accountable bridge between surplus food sources and frontline NGOs across India.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="grid-2" style="margin-bottom:44px;">
+        <div class="card">
+          <h3 data-i18n="about_mission_title">Our Mission</h3>
+          <p data-i18n="about_mission_desc">
+            Every day, edible surplus food from weddings, hostels, restaurants, supermarkets, and households
+            is discarded while millions struggle for nutritious meals. FoodBridge provides a structured digital
+            platform so surplus food is discovered, claimed, and picked up before expiry.
+          </p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="about_india_title">Built for Every Region of India</h3>
+          <p data-i18n="about_india_desc">
+            Unlike platforms limited to a single city, FoodBridge supports user-entered addresses across
+            villages, towns, cities, districts, states, and 6-digit PIN codes—empowering hyperlocal
+            redistribution anywhere in India.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 data-i18n="about_who_title">Who Uses FoodBridge?</h2>
+        <p data-i18n="about_who_sub">Three dedicated roles working together with complete transparency.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-i18n="about_donors_title">Food Donors</h3>
+          <p data-i18n="about_donors_desc">Restaurants, hotels, college hostels, supermarkets, event organizers, caterers, and individuals who want to donate safe, fresh surplus food responsibly.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="about_ngos_title">NGOs &amp; Shelters</h3>
+          <p data-i18n="about_ngos_desc">Registered non-profits, community kitchens, and charitable trusts searching by location and food category to collect and distribute meals.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="about_admin_title">Platform Administrators</h3>
+          <p data-i18n="about_admin_desc">Moderators who oversee account activation, monitor donation requests, remove invalid listings, and track total food redistributed.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 FoodBridge – Smart Food Waste Redistribution Platform</span>
+        <a href="/contact.html" data-i18n="nav_contact">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => FoodBridge.initPublicNavbar());</script>
+</body>
+</html>

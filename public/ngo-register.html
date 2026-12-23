@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGO Registration – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner" id="navInner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/><path d="M8 7l4-4 4 4"/>
+          </svg>
+        </span>
+        <span data-i18n="brand_name">FoodBridge</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" data-i18n-aria="nav_toggle_label" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" data-i18n="nav_home">Home</a></li>
+        <li><a href="/about.html" data-i18n="nav_about">About Us</a></li>
+        <li><a href="/how-it-works.html" data-i18n="nav_how">How It Works</a></li>
+        <li><a href="/browse.html" data-i18n="nav_browse">Browse Food</a></li>
+        <li><a href="/contact.html" data-i18n="nav_contact">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Login</a>
+        <a href="/donor-register.html" class="btn btn-primary btn-sm" data-i18n="nav_donor_signup">Donor Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card wide">
+      <div id="registerPanel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <span class="badge badge-blue" data-i18n="reg_ngo_badge">NGO / Community Kitchen</span>
+            <h1 style="margin:6px 0 4px;font-size:1.55rem;" data-i18n="reg_ngo_heading">Create NGO Account</h1>
+            <p style="margin:0;color:var(--ink-muted);font-size:0.92rem;" data-i18n="reg_ngo_sub">For NGOs, shelters, and charitable trusts collecting surplus food for communities.</p>
+          </div>
+          <a href="/donor-register.html" class="btn btn-outline btn-sm" data-i18n="reg_switch_donor">Switch to Donor Registration</a>
+        </div>
+
+        <div class="info-banner" data-i18n="reg_security_note">
+          Security Notice: Create a dedicated password for FoodBridge. Never enter your Gmail or personal email account password.
+        </div>
+
+        <div id="authError" class="form-error"></div>
+
+        <form id="registerForm" data-role="ngo" class="form-grid">
+          <div class="form-group">
+            <label for="organization_name"><span data-i18n="reg_ngo_org_name">NGO / Organization Name</span> <span class="required">*</span></label>
+            <input type="text" id="organization_name" required />
+          </div>
+          <div class="form-group">
+            <label for="full_name"><span data-i18n="reg_coord_name">Coordinator Full Name</span> <span class="required">*</span></label>
+            <input type="text" id="full_name" required />
+          </div>
+          <div class="form-group">
+            <label for="ngo_registration_no" data-i18n="reg_ngo_reg_no">NGO Registration No. (if any)</label>
+            <input type="text" id="ngo_registration_no" />
+          </div>
+          <div class="form-group">
+            <label for="phone"><span data-i18n="reg_phone">Mobile Number</span> <span class="required">*</span></label>
+            <input type="tel" id="phone" required placeholder="10-digit mobile number" />
+          </div>
+          <div class="form-group full">
+            <label for="email"><span data-i18n="reg_email">Real Email Address</span> <span class="required">*</span></label>
+            <input type="email" id="email" required placeholder="contact@ngo.org" />
+          </div>
+          <div class="form-group">
+            <label for="password"><span data-i18n="reg_password">Create FoodBridge Password</span> <span class="required">*</span></label>
+            <input type="password" id="password" minlength="8" required />
+            <small style="color:var(--ink-subtle);font-size:0.76rem;" data-i18n="change_pw_hint">Use at least 8 characters with uppercase, lowercase, and a number.</small>
+          </div>
+          <div class="form-group">
+            <label for="confirm_password"><span data-i18n="reg_confirm_password">Confirm Password</span> <span class="required">*</span></label>
+            <input type="password" id="confirm_password" minlength="8" required />
+          </div>
+          <div class="form-group full">
+            <label for="address" data-i18n="reg_office_address">Office / Shelter Address</label>
+            <input type="text" id="address" />
+          </div>
+          <div class="form-group">
+            <label for="city"><span data-i18n="reg_city">City / Town</span> <span class="required">*</span></label>
+            <input type="text" id="city" required />
+          </div>
+          <div class="form-group">
+            <label for="village_town" data-i18n="reg_village">Village / Locality (if applicable)</label>
+            <input type="text" id="village_town" />
+          </div>
+          <div class="form-group">
+            <label for="district"><span data-i18n="reg_district">District</span> <span class="required">*</span></label>
+            <input type="text" id="district" required />
+          </div>
+          <div class="form-group">
+            <label for="state"><span data-i18n="reg_state">State</span> <span class="required">*</span></label>
+            <input type="text" id="state" required />
+          </div>
+          <div class="form-group">
+            <label for="pin_code"><span data-i18n="reg_pin">PIN Code</span> <span class="required">*</span></label>
+            <input type="text" id="pin_code" maxlength="6" pattern="\d{6}" required />
+          </div>
+          <div class="form-group full" style="margin-top:6px;">
+            <button type="submit" id="registerBtn" class="btn btn-primary btn-lg" data-i18n="reg_ngo_btn">Register &amp; Verify Email</button>
+          </div>
+        </form>
+
+        <p style="margin:18px 0 0;font-size:0.9rem;color:var(--ink-muted);text-align:center;">
+          <span data-i18n="reg_already">Already registered?</span>
+          <a href="/login.html" style="color:var(--primary);font-weight:700;" data-i18n="reg_login_here">Log in here</a>
+        </p>
+      </div>
+
+      <!-- Email OTP Verification Panel -->
+      <div id="otpVerifyPanel" style="display:none;max-width:460px;margin:0 auto;">
+        <h1 style="margin:0 0 6px;font-size:1.5rem;" data-i18n="otp_title">Verify Your Email Address</h1>
+        <p id="otpSubtitle" style="margin:0 0 18px;color:var(--ink-muted);font-size:0.94rem;"></p>
+
+        <div id="otpError" class="form-error"></div>
+        <div id="otpSuccess" class="form-success"></div>
+
+        <form id="verifyOtpForm" class="form-grid" style="grid-template-columns:1fr;">
+          <input type="hidden" id="otpEmail" />
+          <div class="form-group">
+            <label for="otpCode"><span data-i18n="otp_label">6-Digit Verification OTP</span> <span class="required">*</span></label>
+            <input type="text" id="otpCode" maxlength="6" pattern="\d{6}" inputmode="numeric" required data-i18n-placeholder="otp_placeholder" placeholder="Enter 6-digit OTP" style="font-size:1.3rem;letter-spacing:0.25em;text-align:center;" />
+          </div>
+          <div class="form-group">
+            <button type="submit" id="verifyOtpBtn" class="btn btn-primary btn-lg" data-i18n="otp_verify_btn">Verify &amp; Activate Account</button>
+          </div>
+        </form>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap;">
+          <button type="button" id="resendOtpBtn" class="btn btn-outline btn-sm" data-i18n="otp_resend_btn">Resend OTP</button>
+          <button type="button" id="backToRegisterBtn" class="btn btn-ghost btn-sm" data-i18n="otp_change_email">Back to Registration</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

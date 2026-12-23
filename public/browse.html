@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Available Food – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner" id="navInner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/><path d="M8 7l4-4 4 4"/>
+          </svg>
+        </span>
+        <span data-i18n="brand_name">FoodBridge</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" data-i18n-aria="nav_toggle_label" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" data-i18n="nav_home">Home</a></li>
+        <li><a href="/about.html" data-i18n="nav_about">About Us</a></li>
+        <li><a href="/how-it-works.html" data-i18n="nav_how">How It Works</a></li>
+        <li><a href="/browse.html" class="active" data-i18n="nav_browse">Browse Food</a></li>
+        <li><a href="/contact.html" data-i18n="nav_contact">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Login</a>
+        <a href="/donor-register.html" class="btn btn-primary btn-sm" data-i18n="nav_get_started">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1 data-i18n="browse_banner_title">Available Food Donations</h1>
+      <p data-i18n="browse_banner_sub">Search live surplus food listings across any city, village, town, district, state, or PIN code in India.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <form id="browseFilterForm" class="filter-panel">
+        <div class="filter-grid">
+          <div class="form-group">
+            <label for="filterSearch" data-i18n="browse_filter_food">Food Name / Keyword</label>
+            <input type="text" id="filterSearch" />
+          </div>
+          <div class="form-group">
+            <label for="filterCategory" data-i18n="browse_filter_cat">Food Category</label>
+            <select id="filterCategory">
+              <option value="" data-i18n="cat_all">All Categories</option>
+              <option value="Cooked Meals" data-i18n="cat_Cooked_Meals">Cooked Meals</option>
+              <option value="Fresh Produce" data-i18n="cat_Fresh_Produce">Fresh Produce</option>
+              <option value="Bakery & Bread" data-i18n="cat_Bakery_Bread">Bakery &amp; Bread</option>
+              <option value="Dairy & Beverages" data-i18n="cat_Dairy_Beverages">Dairy &amp; Beverages</option>
+              <option value="Packaged & Dry Goods" data-i18n="cat_Packaged_Dry_Goods">Packaged &amp; Dry Goods</option>
+              <option value="Sweets & Desserts" data-i18n="cat_Sweets_Desserts">Sweets &amp; Desserts</option>
+              <option value="Other" data-i18n="cat_Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filterCity" data-i18n="browse_filter_city">City / Village / Town</label>
+            <input type="text" id="filterCity" />
+          </div>
+          <div class="form-group">
+            <label for="filterDistrict" data-i18n="browse_filter_dist">District</label>
+            <input type="text" id="filterDistrict" />
+          </div>
+          <div class="form-group">
+            <label for="filterState" data-i18n="browse_filter_state">State</label>
+            <input type="text" id="filterState" />
+          </div>
+          <div class="form-group">
+            <label for="filterPin" data-i18n="browse_filter_pin">PIN Code</label>
+            <input type="text" id="filterPin" maxlength="6" />
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary" data-i18n="browse_search_btn">Search Food</button>
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <button type="button" id="resetFiltersBtn" class="btn btn-outline" data-i18n="btn_reset_filters">Reset Filters</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="browseResults" class="grid-3"></div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailTitle">Donation Details</h3>
+        <button type="button" class="modal-close" id="closeDetailModal">&times;</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-footer" id="detailFooter"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 FoodBridge Platform</span>
+        <a href="/ngo-register.html" data-i18n="login_reg_ngo">Register as NGO</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    let currentUser = null;
+    let browseDonationsCache = [];
+
+    function openDetailModal(d) {
+      const modal = document.getElementById('detailModal');
+      const canShowCallBtn = Boolean(
+        d.can_view_contact && d.donor_phone && currentUser && currentUser.role === 'ngo'
+      );
+      const displayPhone = canShowCallBtn ? (d.donor_phone || d.contact_phone) : d.contact_phone;
+
+      document.getElementById('detailTitle').textContent = d.food_name;
+      document.getElementById('detailBody').innerHTML = `
+        ${d.image_path ? `<img src="${FoodBridge.escapeHtml(d.image_path)}" alt="${FoodBridge.escapeHtml(d.food_name)}" style="width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-bottom:14px;" />` : ''}
+        <p style="margin-top:0;color:var(--ink-muted);">${FoodBridge.escapeHtml(d.description || FoodBridge.t('no_description'))}</p>
+        <ul class="donation-info-list">
+          <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('field_category'))}:</strong> ${FoodBridge.escapeHtml(FoodBridge.translateCategory(d.category))}</li>
+          <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('col_quantity'))}:</strong> ${FoodBridge.escapeHtml(d.quantity_available)} / ${FoodBridge.escapeHtml(d.quantity_total)} ${FoodBridge.escapeHtml(FoodBridge.translateUnit(d.quantity_unit))}</li>
+          <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('field_prepared'))}:</strong> ${FoodBridge.escapeHtml(FoodBridge.formatDateTime(d.prepared_at))}</li>
+          <li>${FoodBridge.renderCountdownHtml(d.expires_at)}</li>
+          <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('col_location'))}:</strong> ${FoodBridge.escapeHtml(FoodBridge.formatLocation(d))}</li>
+          <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('field_pickup_addr'))}:</strong> ${FoodBridge.escapeHtml(d.pickup_address)}</li>
+          <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('col_donor_name'))}:</strong> ${FoodBridge.escapeHtml(d.donor_name)} (${FoodBridge.escapeHtml(FoodBridge.translateDonorType(d.donor_type || 'Individual'))})</li>
+          <li>
+            <div class="contact-row-wrap">
+              <span><strong>${FoodBridge.escapeHtml(FoodBridge.t('field_contact_name'))}:</strong> ${FoodBridge.escapeHtml(d.contact_name)} (${FoodBridge.escapeHtml(displayPhone)})</span>
+              ${canShowCallBtn ? FoodBridge.renderCallDonorButton(displayPhone) : ''}
+            </div>
+          </li>
+        </ul>
+      `;
+      FoodBridge.startLiveCountdowns();
+
+      const footer = document.getElementById('detailFooter');
+      if (currentUser && currentUser.role === 'ngo') {
+        footer.innerHTML = `<a href="/ngo-dashboard.html" class="btn btn-primary">${FoodBridge.escapeHtml(FoodBridge.t('browse_req_in_dash'))}</a>`;
+      } else if (!currentUser) {
+        footer.innerHTML = `
+          <a href="/login.html" class="btn btn-primary">${FoodBridge.escapeHtml(FoodBridge.t('browse_login_to_req'))}</a>
+          <a href="/ngo-register.html" class="btn btn-outline">${FoodBridge.escapeHtml(FoodBridge.t('login_reg_ngo'))}</a>
+        `;
+      } else {
+        footer.innerHTML = `<button type="button" class="btn btn-ghost" onclick="document.getElementById('detailModal').classList.remove('open')">${FoodBridge.escapeHtml(FoodBridge.t('btn_close'))}</button>`;
+      }
+      modal.classList.add('open');
+    }
+
+    function renderBrowseGrid() {
+      const container = document.getElementById('browseResults');
+      if (!browseDonationsCache.length) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <h3>${FoodBridge.escapeHtml(FoodBridge.t('browse_empty_title'))}</h3>
+            <p>${FoodBridge.escapeHtml(FoodBridge.t('browse_empty_desc'))}</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = browseDonationsCache
+        .map((d) => {
+          const imgHtml = d.image_path
+            ? `<img src="${FoodBridge.escapeHtml(d.image_path)}" alt="${FoodBridge.escapeHtml(d.food_name)}" />`
+            : `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11h18M5 11v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+          return `
+            <article class="donation-card">
+              <div class="donation-thumb">${imgHtml}</div>
+              <div class="donation-body">
+                <div class="donation-meta">
+                  <span class="badge badge-green">${FoodBridge.escapeHtml(FoodBridge.translateCategory(d.category))}</span>
+                  <span class="badge badge-blue">${FoodBridge.escapeHtml(d.quantity_available)} ${FoodBridge.escapeHtml(FoodBridge.translateUnit(d.quantity_unit))}</span>
+                </div>
+                <h3 class="donation-title">${FoodBridge.escapeHtml(d.food_name)}</h3>
+                <ul class="donation-info-list">
+                  <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('col_donor_name'))}:</strong> ${FoodBridge.escapeHtml(d.donor_name)}</li>
+                  <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('col_location'))}:</strong> ${FoodBridge.escapeHtml(FoodBridge.formatLocation(d))}</li>
+                  <li><strong>${FoodBridge.escapeHtml(FoodBridge.t('expires_label'))}:</strong> ${FoodBridge.escapeHtml(FoodBridge.formatDateTime(d.expires_at))}</li>
+                </ul>
+                <div class="donation-actions">
+                  <button type="button" class="btn btn-outline btn-sm view-detail-btn" data-id="${d.id}" style="flex:1;">${FoodBridge.escapeHtml(FoodBridge.t('btn_view_details'))}</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.view-detail-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          const detailRes = await FoodBridge.apiFetch(`/api/donations/${id}`);
+          openDetailModal(detailRes.data.donation);
+        });
+      });
+    }
+
+    async function loadBrowseDonations() {
+      const container = document.getElementById('browseResults');
+      container.innerHTML = `
+        <div class="loader-wrap" style="grid-column:1/-1;">
+          <div class="spinner"></div>
+          <span>${FoodBridge.escapeHtml(FoodBridge.t('loading_donations'))}</span>
+        </div>
+      `;
+
+      const params = new URLSearchParams();
+      const fields = {
+        search: document.getElementById('filterSearch').value.trim(),
+        category: document.getElementById('filterCategory').value,
+        city: document.getElementById('filterCity').value.trim(),
+        district: document.getElementById('filterDistrict').value.trim(),
+        state: document.getElementById('filterState').value.trim(),
+        pin_code: document.getElementById('filterPin').value.trim()
+      };
+      Object.entries(fields).forEach(([k, v]) => {
+        if (v) params.set(k, v);
+      });
+
+      try {
+        const res = await FoodBridge.apiFetch(`/api/donations?${params.toString()}`);
+        browseDonationsCache = res.data.donations;
+        renderBrowseGrid();
+      } catch (err) {
+        container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><p>${FoodBridge.escapeHtml(err.message)}</p></div>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      currentUser = await FoodBridge.initPublicNavbar();
+      window.addEventListener('foodbridge:language-changed', () => renderBrowseGrid());
+      document.getElementById('closeDetailModal').addEventListener('click', () => {
+        document.getElementById('detailModal').classList.remove('open');
+      });
+      document.getElementById('browseFilterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        loadBrowseDonations();
+      });
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        document.getElementById('browseFilterForm').reset();
+        loadBrowseDonations();
+      });
+      loadBrowseDonations();
+    });
+  </script>
+</body>
+</html>

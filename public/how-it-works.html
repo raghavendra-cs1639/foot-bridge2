@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner" id="navInner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/><path d="M8 7l4-4 4 4"/>
+          </svg>
+        </span>
+        <span data-i18n="brand_name">FoodBridge</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" data-i18n-aria="nav_toggle_label" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" data-i18n="nav_home">Home</a></li>
+        <li><a href="/about.html" data-i18n="nav_about">About Us</a></li>
+        <li><a href="/how-it-works.html" class="active" data-i18n="nav_how">How It Works</a></li>
+        <li><a href="/browse.html" data-i18n="nav_browse">Browse Food</a></li>
+        <li><a href="/contact.html" data-i18n="nav_contact">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Login</a>
+        <a href="/donor-register.html" class="btn btn-primary btn-sm" data-i18n="nav_get_started">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1 data-i18n="how_banner_title">How FoodBridge Works</h1>
+      <p data-i18n="how_banner_sub">End-to-end donation lifecycle with safe quantity allocation and verified pickup tracking.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="grid-2" style="margin-bottom:44px;">
+        <div class="card">
+          <span class="badge badge-green" style="margin-bottom:10px;" data-i18n="how_for_donors">For Donors</span>
+          <h3 data-i18n="how_donor_title">Posting &amp; Managing Donations</h3>
+          <ol style="padding-left:18px;color:var(--ink-muted);display:grid;gap:8px;">
+            <li data-i18n="how_donor_li1">Register as a Food Donor with your real email (verified by OTP) and location details.</li>
+            <li data-i18n="how_donor_li2">Post surplus food with quantity, unit, preparation time, expiry time, pickup address, and an optional photo.</li>
+            <li data-i18n="how_donor_li3">Review incoming NGO requests on your Donor Dashboard and accept or reject them with a clear response.</li>
+            <li data-i18n="how_donor_li4">Mark accepted food as Ready for Pickup once packed; the NGO confirms final receipt upon collection.</li>
+          </ol>
+          <a href="/donor-register.html" class="btn btn-primary btn-sm" style="margin-top:12px;" data-i18n="login_reg_donor">Register as Donor</a>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-blue" style="margin-bottom:10px;" data-i18n="how_for_ngos">For NGOs</span>
+          <h3 data-i18n="how_ngo_title">Finding &amp; Collecting Food</h3>
+          <ol style="padding-left:18px;color:var(--ink-muted);display:grid;gap:8px;">
+            <li data-i18n="how_ngo_li1">Register your NGO with your official email (verified by OTP), organization name, and service location.</li>
+            <li data-i18n="how_ngo_li2">Search available food by food name, category, city, village/town, district, state, or PIN code.</li>
+            <li data-i18n="how_ngo_li3">Request the exact quantity needed along with beneficiary count, pickup plan, and contact info.</li>
+            <li data-i18n="how_ngo_li4">Once the donor marks food Ready for Pickup, collect it and click Confirm Pickup / Food Received.</li>
+          </ol>
+          <a href="/ngo-register.html" class="btn btn-outline btn-sm" style="margin-top:12px;" data-i18n="login_reg_ngo">Register as NGO</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="how_lifecycle_title">Request Status Lifecycle</h3>
+        <p style="margin-bottom:16px;" data-i18n="how_lifecycle_sub">Every status transition is enforced on the server inside MySQL transactions:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <span class="badge badge-amber" data-i18n="status_REQUESTED">Request Received</span>
+          <span>&rarr;</span>
+          <span class="badge badge-blue" data-i18n="status_ACCEPTED">Request Accepted</span>
+          <span>&rarr;</span>
+          <span class="badge badge-teal" data-i18n="status_READY_FOR_PICKUP">Ready for Pickup</span>
+          <span>&rarr;</span>
+          <span class="badge badge-green" data-i18n="status_COMPLETED">Food Received – Completed</span>
+        </div>
+        <p style="margin-top:14px;font-size:0.88rem;color:var(--ink-muted);">
+          <span class="badge badge-red" data-i18n="status_REJECTED">Request Rejected</span>
+          &nbsp;
+          <span class="badge badge-gray" data-i18n="status_CANCELLED">Cancelled</span>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 FoodBridge Platform</span>
+        <a href="/browse.html" data-i18n="nav_browse">Browse Food</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => FoodBridge.initPublicNavbar());</script>
+</body>
+</html>

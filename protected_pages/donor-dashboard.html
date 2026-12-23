@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donor Dashboard – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <div class="dash-layout">
+    <aside class="sidebar" id="sidebar">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/>
+          </svg>
+        </span>
+        <span data-i18n="brand_name">FoodBridge</span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-btn active" data-tab="donationsTab" data-i18n="donor_tab_donations">My Donations</button>
+        <button type="button" class="sidebar-btn" data-tab="addDonationTab" data-i18n="donor_tab_add">+ Add Food Donation</button>
+        <button type="button" class="sidebar-btn" data-tab="requestsTab" data-i18n="donor_tab_requests">Incoming NGO Requests</button>
+        <button type="button" class="sidebar-btn" data-tab="historyTab" data-i18n="donor_tab_history">Completed &amp; Expired History</button>
+        <a href="/browse.html" class="sidebar-btn" data-i18n="nav_public_feed">Public Food Feed</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <strong id="sidebarUserName">Loading...</strong>
+          <span id="sidebarUserMeta">Food Donor</span>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" style="width:100%;" data-i18n="profile_logout">Logout</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="btn btn-outline btn-sm mobile-menu-btn" id="mobileMenuBtn" data-i18n="nav_menu">Menu</button>
+          <div>
+            <h1 id="welcomeHeading">Welcome, Donor</h1>
+            <p id="donorLocationSub" data-i18n="donor_sub">Manage your surplus food donations and NGO pickup requests.</p>
+          </div>
+        </div>
+        <div class="dash-topbar-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="quickAddBtn" data-i18n="donor_quick_add">+ Donate Food</button>
+          <div id="dashHeaderControls"></div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <section class="stats-grid">
+          <div class="stat-card accent"><span data-i18n="donor_stat_total">Total Donations</span><strong id="statTotal">0</strong></div>
+          <div class="stat-card"><span data-i18n="donor_stat_avail">Available</span><strong id="statAvailable">0</strong></div>
+          <div class="stat-card"><span data-i18n="donor_stat_req">Requested</span><strong id="statRequested">0</strong></div>
+          <div class="stat-card"><span data-i18n="donor_stat_accepted">Accepted / Active</span><strong id="statAccepted">0</strong></div>
+          <div class="stat-card"><span data-i18n="donor_stat_completed">Completed</span><strong id="statCompleted">0</strong></div>
+          <div class="stat-card"><span data-i18n="donor_stat_expired">Expired</span><strong id="statExpired">0</strong></div>
+        </section>
+
+        <!-- Tab 1: My Donations -->
+        <section class="tab-section active" id="donationsTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2 data-i18n="donor_active_heading">Active &amp; Recent Donations</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="refreshDonationsBtn" data-i18n="btn_refresh">Refresh</button>
+            </div>
+            <div id="myDonationsContainer"></div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Add Food Donation -->
+        <section class="tab-section" id="addDonationTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2 data-i18n="donor_post_heading">Post New Food Donation</h2>
+              <span style="font-size:0.86rem;color:var(--ink-muted);" data-i18n="required_note">All fields marked * are required</span>
+            </div>
+            <div id="donationFormError" class="form-error"></div>
+            <form id="createDonationForm" class="form-grid" enctype="multipart/form-data">
+              <div class="form-group">
+                <label for="food_name"><span data-i18n="field_food_name">Food Name</span> <span class="required">*</span></label>
+                <input type="text" id="food_name" name="food_name" required placeholder="e.g., Vegetable Pulao &amp; Raita" />
+              </div>
+              <div class="form-group">
+                <label for="category"><span data-i18n="field_category">Food Category</span> <span class="required">*</span></label>
+                <select id="category" name="category" required>
+                  <option value="" data-i18n="field_select_cat">Select Category</option>
+                  <option value="Cooked Meals" data-i18n="cat_Cooked_Meals">Cooked Meals</option>
+                  <option value="Fresh Produce" data-i18n="cat_Fresh_Produce">Fresh Produce</option>
+                  <option value="Bakery & Bread" data-i18n="cat_Bakery_Bread">Bakery &amp; Bread</option>
+                  <option value="Dairy & Beverages" data-i18n="cat_Dairy_Beverages">Dairy &amp; Beverages</option>
+                  <option value="Packaged & Dry Goods" data-i18n="cat_Packaged_Dry_Goods">Packaged &amp; Dry Goods</option>
+                  <option value="Sweets & Desserts" data-i18n="cat_Sweets_Desserts">Sweets &amp; Desserts</option>
+                  <option value="Other" data-i18n="cat_Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="description" data-i18n="field_description">Food Description &amp; Dietary Notes</label>
+                <textarea id="description" name="description"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="quantity"><span data-i18n="field_quantity">Quantity</span> <span class="required">*</span></label>
+                <input type="number" id="quantity" name="quantity" step="0.01" min="0.1" required placeholder="e.g., 40" />
+              </div>
+              <div class="form-group">
+                <label for="quantity_unit"><span data-i18n="field_unit">Quantity Unit</span> <span class="required">*</span></label>
+                <select id="quantity_unit" name="quantity_unit" required>
+                  <option value="plates" data-i18n="unit_plates">plates</option>
+                  <option value="kg" data-i18n="unit_kg">kg</option>
+                  <option value="liters" data-i18n="unit_liters">liters</option>
+                  <option value="packets" data-i18n="unit_packets">packets</option>
+                  <option value="boxes" data-i18n="unit_boxes">boxes</option>
+                  <option value="servings" data-i18n="unit_servings">servings</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prepared_at"><span data-i18n="field_prepared">Preparation Date &amp; Time</span> <span class="required">*</span></label>
+                <input type="datetime-local" id="prepared_at" name="prepared_at" required />
+              </div>
+              <div class="form-group">
+                <label for="expires_at"><span data-i18n="field_expires">Expiry Date &amp; Time</span> <span class="required">*</span></label>
+                <input type="datetime-local" id="expires_at" name="expires_at" required />
+              </div>
+              <div class="form-group full">
+                <label for="pickup_address"><span data-i18n="field_pickup_addr">Pickup Address</span> <span class="required">*</span></label>
+                <input type="text" id="pickup_address" name="pickup_address" required />
+              </div>
+              <div class="form-group">
+                <label for="city"><span data-i18n="reg_city">City / Town</span> <span class="required">*</span></label>
+                <input type="text" id="city" name="city" required />
+              </div>
+              <div class="form-group">
+                <label for="village_town" data-i18n="reg_village">Village / Locality (if applicable)</label>
+                <input type="text" id="village_town" name="village_town" />
+              </div>
+              <div class="form-group">
+                <label for="district"><span data-i18n="reg_district">District</span> <span class="required">*</span></label>
+                <input type="text" id="district" name="district" required />
+              </div>
+              <div class="form-group">
+                <label for="state"><span data-i18n="reg_state">State</span> <span class="required">*</span></label>
+                <input type="text" id="state" name="state" required />
+              </div>
+              <div class="form-group">
+                <label for="pin_code"><span data-i18n="reg_pin">PIN Code</span> <span class="required">*</span></label>
+                <input type="text" id="pin_code" name="pin_code" maxlength="6" pattern="\d{6}" required />
+              </div>
+              <div class="form-group">
+                <label for="contact_name"><span data-i18n="field_contact_name">Contact Person Name</span> <span class="required">*</span></label>
+                <input type="text" id="contact_name" name="contact_name" required />
+              </div>
+              <div class="form-group">
+                <label for="contact_phone"><span data-i18n="field_contact_phone">Contact Phone</span> <span class="required">*</span></label>
+                <input type="tel" id="contact_phone" name="contact_phone" required />
+              </div>
+              <div class="form-group">
+                <label for="food_image" data-i18n="field_food_image">Food Image (JPG/PNG/WEBP, max 2 MB)</label>
+                <input type="file" id="food_image" name="food_image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+                <img id="createImagePreview" class="preview-thumb" alt="Selected food preview" />
+              </div>
+              <div class="form-group full">
+                <button type="submit" id="createDonationBtn" class="btn btn-primary btn-lg" data-i18n="btn_publish_donation">Publish Food Donation</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Tab 3: Incoming NGO Requests -->
+        <section class="tab-section" id="requestsTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2 data-i18n="donor_req_heading">Incoming NGO Requests &amp; Pickup Tracking</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="refreshRequestsBtn" data-i18n="btn_refresh">Refresh</button>
+            </div>
+            <div class="subtab-bar" id="donorReqSubtabs"></div>
+            <div id="incomingRequestsContainer"></div>
+          </div>
+        </section>
+
+        <!-- Tab 4: History -->
+        <section class="tab-section" id="historyTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2 data-i18n="donor_history_heading">Completed, Expired &amp; Cancelled History</h2>
+            </div>
+            <div id="historyContainer"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Donation Modal -->
+  <div class="modal-backdrop" id="editDonationModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 data-i18n="modal_edit_donation">Edit Food Donation</h3>
+        <button type="button" class="modal-close" id="closeEditModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="editFormError" class="form-error"></div>
+        <form id="editDonationForm" class="form-grid" enctype="multipart/form-data">
+          <input type="hidden" id="edit_id" />
+          <div class="form-group">
+            <label for="edit_food_name"><span data-i18n="field_food_name">Food Name</span> *</label>
+            <input type="text" id="edit_food_name" name="food_name" required />
+          </div>
+          <div class="form-group">
+            <label for="edit_category"><span data-i18n="field_category">Category</span> *</label>
+            <select id="edit_category" name="category" required>
+              <option value="Cooked Meals" data-i18n="cat_Cooked_Meals">Cooked Meals</option>
+              <option value="Fresh Produce" data-i18n="cat_Fresh_Produce">Fresh Produce</option>
+              <option value="Bakery & Bread" data-i18n="cat_Bakery_Bread">Bakery &amp; Bread</option>
+              <option value="Dairy & Beverages" data-i18n="cat_Dairy_Beverages">Dairy &amp; Beverages</option>
+              <option value="Packaged & Dry Goods" data-i18n="cat_Packaged_Dry_Goods">Packaged &amp; Dry Goods</option>
+              <option value="Sweets & Desserts" data-i18n="cat_Sweets_Desserts">Sweets &amp; Desserts</option>
+              <option value="Other" data-i18n="cat_Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="edit_description" data-i18n="field_description">Description</label>
+            <textarea id="edit_description" name="description"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="edit_quantity"><span data-i18n="field_quantity">Quantity</span> *</label>
+            <input type="number" id="edit_quantity" name="quantity" step="0.01" min="0.1" required />
+          </div>
+          <div class="form-group">
+            <label for="edit_quantity_unit"><span data-i18n="field_unit">Unit</span> *</label>
+            <select id="edit_quantity_unit" name="quantity_unit" required>
+              <option value="plates" data-i18n="unit_plates">plates</option>
+              <option value="kg" data-i18n="unit_kg">kg</option>
+              <option value="liters" data-i18n="unit_liters">liters</option>
+              <option value="packets" data-i18n="unit_packets">packets</option>
+              <option value="boxes" data-i18n="unit_boxes">boxes</option>
+              <option value="servings" data-i18n="unit_servings">servings</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit_prepared_at"><span data-i18n="field_prepared">Prepared At</span> *</label>
+            <input type="datetime-local" id="edit_prepared_at" name="prepared_at" required />
+          </div>
+          <div class="form-group">
+            <label for="edit_expires_at"><span data-i18n="field_expires">Expires At</span> *</label>
+            <input type="datetime-local" id="edit_expires_at" name="expires_at" required />
+          </div>
+          <div class="form-group full">
+            <label for="edit_pickup_address"><span data-i18n="field_pickup_addr">Pickup Address</span> *</label>
+            <input type="text" id="edit_pickup_address" name="pickup_address" required />
+          </div>
+          <div class="form-group">
+            <label for="edit_city"><span data-i18n="reg_city">City</span> *</label>
+            <input type="text" id="edit_city" name="city" required />
+          </div>
+          <div class="form-group">
+            <label for="edit_village_town" data-i18n="reg_village">Village / Town</label>
+            <input type="text" id="edit_village_town" name="village_town" />
+          </div>
+          <div class="form-group">
+            <label for="edit_district"><span data-i18n="reg_district">District</span> *</label>
+            <input type="text" id="edit_district" name="district" required />
+          </div>
+          <div class="form-group">
+            <label for="edit_state"><span data-i18n="reg_state">State</span> *</label>
+            <input type="text" id="edit_state" name="state" required />
+          </div>
+          <div class="form-group">
+            <label for="edit_pin_code"><span data-i18n="reg_pin">PIN Code</span> *</label>
+            <input type="text" id="edit_pin_code" name="pin_code" maxlength="6" pattern="\d{6}" required />
+          </div>
+          <div class="form-group">
+            <label for="edit_contact_name"><span data-i18n="field_contact_name">Contact Name</span> *</label>
+            <input type="text" id="edit_contact_name" name="contact_name" required />
+          </div>
+          <div class="form-group">
+            <label for="edit_contact_phone"><span data-i18n="field_contact_phone">Contact Phone</span> *</label>
+            <input type="tel" id="edit_contact_phone" name="contact_phone" required />
+          </div>
+          <div class="form-group">
+            <label for="edit_food_image" data-i18n="field_replace_image">Replace Image (optional)</label>
+            <input type="file" id="edit_food_image" name="food_image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+          </div>
+          <div class="form-group full" style="display:flex;flex-direction:row;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-ghost" id="cancelEditBtn" data-i18n="btn_cancel">Cancel</button>
+            <button type="submit" id="saveEditBtn" class="btn btn-primary" data-i18n="btn_save">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accept Request Modal -->
+  <div class="modal-backdrop" id="acceptModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="accept_modal_title">Accept NGO Request</h3>
+        <button type="button" class="modal-close" id="closeAcceptModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="acceptRequestForm" class="form-grid" style="grid-template-columns:1fr;">
+          <input type="hidden" id="accept_request_id" />
+          <div class="form-group">
+            <label for="scheduled_pickup_time" data-i18n="accept_pickup_time">Suggested Pickup Date &amp; Time (optional)</label>
+            <input type="datetime-local" id="scheduled_pickup_time" />
+          </div>
+          <div class="form-group">
+            <label for="accept_instructions" data-i18n="accept_instructions">Pickup Instructions for NGO</label>
+            <textarea id="accept_instructions" data-i18n-placeholder="accept_instructions_ph" placeholder="e.g., Please collect from the main entrance reception desk."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="accept_note" data-i18n="accept_note">Donor Response Message</label>
+            <textarea id="accept_note" data-i18n-placeholder="accept_note_ph" placeholder="e.g., Your request has been accepted."></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-ghost" id="cancelAcceptBtn" data-i18n="btn_cancel">Cancel</button>
+            <button type="submit" id="confirmAcceptBtn" class="btn btn-primary" data-i18n="accept_confirm_btn">Accept Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reject Request Modal -->
+  <div class="modal-backdrop" id="rejectModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="reject_modal_title">Reject NGO Request</h3>
+        <button type="button" class="modal-close" id="closeRejectModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="rejectRequestForm" class="form-grid" style="grid-template-columns:1fr;">
+          <input type="hidden" id="reject_request_id" />
+          <div class="form-group">
+            <label for="reject_reason"><span data-i18n="reject_reason_label">Rejection Reason (shown to NGO)</span> <span class="required">*</span></label>
+            <textarea id="reject_reason" required minlength="3" data-i18n-placeholder="reject_reason_ph" placeholder="e.g., Food has already been committed to another shelter."></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-ghost" id="cancelRejectBtn" data-i18n="btn_cancel">Cancel</button>
+            <button type="submit" id="confirmRejectBtn" class="btn btn-danger" data-i18n="reject_confirm_btn">Reject Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ready for Pickup Modal -->
+  <div class="modal-backdrop" id="readyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="ready_modal_title">Mark Food Ready for Pickup</h3>
+        <button type="button" class="modal-close" id="closeReadyModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="readyModalDesc" style="margin-top:0;color:var(--ink-muted);"></p>
+        <form id="readyForm" class="form-grid" style="grid-template-columns:1fr;">
+          <input type="hidden" id="ready_request_id" />
+          <div class="form-group">
+            <label for="ready_instructions" data-i18n="ready_instructions_label">Pickup Instructions (optional update)</label>
+            <textarea id="ready_instructions" data-i18n-placeholder="accept_instructions_ph"></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-ghost" id="cancelReadyBtn" data-i18n="btn_cancel">Cancel</button>
+            <button type="submit" id="confirmReadyBtn" class="btn btn-primary" data-i18n="ready_confirm_btn">Mark Ready for Pickup</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Pickup Instructions Modal -->
+  <div class="modal-backdrop" id="instructionsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="instr_modal_title">Update Pickup Instructions</h3>
+        <button type="button" class="modal-close" id="closeInstrModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="instructionsForm" class="form-grid" style="grid-template-columns:1fr;">
+          <input type="hidden" id="instr_request_id" />
+          <div class="form-group">
+            <label for="instr_pickup_time" data-i18n="accept_pickup_time">Suggested Pickup Date &amp; Time (optional)</label>
+            <input type="datetime-local" id="instr_pickup_time" />
+          </div>
+          <div class="form-group">
+            <label for="instr_text" data-i18n="accept_instructions">Pickup Instructions for NGO</label>
+            <textarea id="instr_text" required minlength="3"></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-ghost" id="cancelInstrBtn" data-i18n="btn_cancel">Cancel</button>
+            <button type="submit" id="saveInstrBtn" class="btn btn-primary" data-i18n="instr_save_btn">Save &amp; Notify NGO</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/donor.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner" id="navInner">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/><path d="M8 7l4-4 4 4"/>
+          </svg>
+        </span>
+        <span data-i18n="brand_name">FoodBridge</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" data-i18n-aria="nav_toggle_label" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"/>
+        </svg>
+      </button>
+      <ul class="nav-links">
+        <li><a href="/" data-i18n="nav_home">Home</a></li>
+        <li><a href="/about.html" data-i18n="nav_about">About Us</a></li>
+        <li><a href="/how-it-works.html" data-i18n="nav_how">How It Works</a></li>
+        <li><a href="/browse.html" data-i18n="nav_browse">Browse Food</a></li>
+        <li><a href="/contact.html" class="active" data-i18n="nav_contact">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions" id="navAuthActions">
+        <a href="/login.html" class="btn btn-outline btn-sm" data-i18n="nav_login">Login</a>
+        <a href="/donor-register.html" class="btn btn-primary btn-sm" data-i18n="nav_get_started">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1 data-i18n="contact_banner_title">Contact FoodBridge</h1>
+      <p data-i18n="contact_banner_sub">Have questions about onboarding as a donor or NGO? Send us a message below.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container grid-2">
+      <div class="card">
+        <h3 data-i18n="contact_info_title">Get in Touch</h3>
+        <p style="margin-bottom:20px;" data-i18n="contact_info_sub">Our team supports donors, NGOs, and community partners across India.</p>
+        <ul class="donation-info-list" style="gap:14px;font-size:0.95rem;">
+          <li><strong>Email:</strong> support@foodbridge.org</li>
+          <li><strong>Helpline:</strong> +91 80 4123 7890</li>
+          <li><strong>Hours:</strong> Mon – Sun, 7:00 AM to 10:00 PM IST</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="contact_form_title">Send Us a Message</h3>
+        <div id="contactError" class="form-error"></div>
+        <form id="contactForm" class="form-grid" style="margin-top:14px;">
+          <div class="form-group">
+            <label for="contactName"><span data-i18n="contact_your_name">Your Name</span> <span class="required">*</span></label>
+            <input type="text" id="contactName" required />
+          </div>
+          <div class="form-group">
+            <label for="contactEmail"><span data-i18n="login_email_label">Email Address</span> <span class="required">*</span></label>
+            <input type="email" id="contactEmail" required />
+          </div>
+          <div class="form-group full">
+            <label for="contactSubject"><span data-i18n="contact_subject">Subject</span> <span class="required">*</span></label>
+            <input type="text" id="contactSubject" required />
+          </div>
+          <div class="form-group full">
+            <label for="contactMessage"><span data-i18n="contact_message">Message</span> <span class="required">*</span></label>
+            <textarea id="contactMessage" required minlength="10"></textarea>
+          </div>
+          <div class="form-group full">
+            <button type="submit" id="contactSubmitBtn" class="btn btn-primary" data-i18n="contact_send_btn">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>&copy; 2026 FoodBridge Platform</span>
+        <a href="/" data-i18n="nav_home">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await FoodBridge.initPublicNavbar();
+
+      const form = document.getElementById('contactForm');
+      const errorBox = document.getElementById('contactError');
+      const submitBtn = document.getElementById('contactSubmitBtn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorBox.classList.remove('show');
+        FoodBridge.setButtonLoading(submitBtn, true, FoodBridge.t('contact_sending'));
+
+        try {
+          const res = await FoodBridge.apiFetch('/api/public/contact', {
+            method: 'POST',
+            body: JSON.stringify({
+              name: document.getElementById('contactName').value,
+              email: document.getElementById('contactEmail').value,
+              subject: document.getElementById('contactSubject').value,
+              message: document.getElementById('contactMessage').value
+            })
+          });
+          FoodBridge.showToast(res.message, 'success');
+          form.reset();
+        } catch (err) {
+          errorBox.textContent = err.message;
+          errorBox.classList.add('show');
+        } finally {
+          FoodBridge.setButtonLoading(submitBtn, false);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

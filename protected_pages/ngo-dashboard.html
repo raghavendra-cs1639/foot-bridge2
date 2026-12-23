@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGO Dashboard – FoodBridge</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <div class="dash-layout">
+    <aside class="sidebar" id="sidebar">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 21c4.97 0 9-4.03 9-9-4.97 0-9 4.03-9 9z"/>
+            <path d="M12 21c-4.97 0-9-4.03-9-9 4.97 0 9 4.03 9 9z"/>
+            <path d="M12 12V3"/>
+          </svg>
+        </span>
+        <span data-i18n="brand_name">FoodBridge</span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-btn active" data-tab="browseTab" data-i18n="ngo_tab_browse">Browse Available Food</button>
+        <button type="button" class="sidebar-btn" data-tab="myRequestsTab" data-i18n="ngo_tab_requests">My Requests &amp; Pickups</button>
+        <button type="button" class="sidebar-btn" data-tab="acceptedTab" data-i18n="ngo_tab_accepted">Accepted &amp; Ready</button>
+        <button type="button" class="sidebar-btn" data-tab="completedTab" data-i18n="ngo_tab_completed">Completed History</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <strong id="sidebarUserName">Loading...</strong>
+          <span id="sidebarUserMeta">NGO Account</span>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-outline btn-sm" style="width:100%;" data-i18n="profile_logout">Logout</button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="btn btn-outline btn-sm mobile-menu-btn" id="mobileMenuBtn" data-i18n="nav_menu">Menu</button>
+          <div>
+            <h1 id="welcomeHeading">Welcome, NGO</h1>
+            <p id="ngoLocationSub" data-i18n="ngo_sub">Search surplus food across India and manage your pickups.</p>
+          </div>
+        </div>
+        <div class="dash-topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="filterMyLocationBtn" data-i18n="ngo_filter_my_loc">Filter by My Location</button>
+          <div id="dashHeaderControls"></div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <section class="stats-grid">
+          <div class="stat-card accent"><span data-i18n="ngo_stat_avail">Available Food Listings</span><strong id="statAvailableFood">0</strong></div>
+          <div class="stat-card"><span data-i18n="ngo_stat_total_req">Total Requests Sent</span><strong id="statTotalRequests">0</strong></div>
+          <div class="stat-card"><span data-i18n="ngo_stat_active">Accepted / Ready</span><strong id="statAcceptedRequests">0</strong></div>
+          <div class="stat-card"><span data-i18n="ngo_stat_completed">Completed Pickups</span><strong id="statCompletedPickups">0</strong></div>
+        </section>
+
+        <!-- Tab 1: Browse Available Food -->
+        <section class="tab-section active" id="browseTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2 data-i18n="ngo_search_heading">Search Available Food Donations</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="resetSearchBtn" data-i18n="btn_reset_filters">Reset Filters</button>
+            </div>
+            <form id="ngoSearchForm" class="filter-grid" style="margin-bottom:20px;">
+              <div class="form-group">
+                <label for="searchFood" data-i18n="browse_filter_food">Food Name</label>
+                <input type="text" id="searchFood" />
+              </div>
+              <div class="form-group">
+                <label for="searchCategory" data-i18n="browse_filter_cat">Category</label>
+                <select id="searchCategory">
+                  <option value="" data-i18n="cat_all">All Categories</option>
+                  <option value="Cooked Meals" data-i18n="cat_Cooked_Meals">Cooked Meals</option>
+                  <option value="Fresh Produce" data-i18n="cat_Fresh_Produce">Fresh Produce</option>
+                  <option value="Bakery & Bread" data-i18n="cat_Bakery_Bread">Bakery &amp; Bread</option>
+                  <option value="Dairy & Beverages" data-i18n="cat_Dairy_Beverages">Dairy &amp; Beverages</option>
+                  <option value="Packaged & Dry Goods" data-i18n="cat_Packaged_Dry_Goods">Packaged &amp; Dry Goods</option>
+                  <option value="Sweets & Desserts" data-i18n="cat_Sweets_Desserts">Sweets &amp; Desserts</option>
+                  <option value="Other" data-i18n="cat_Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="searchCity" data-i18n="browse_filter_city">City / Village / Town</label>
+                <input type="text" id="searchCity" />
+              </div>
+              <div class="form-group">
+                <label for="searchDistrict" data-i18n="browse_filter_dist">District</label>
+                <input type="text" id="searchDistrict" />
+              </div>
+              <div class="form-group">
+                <label for="searchState" data-i18n="browse_filter_state">State</label>
+                <input type="text" id="searchState" />
+              </div>
+              <div class="form-group">
+                <label for="searchPin" data-i18n="browse_filter_pin">PIN Code</label>
+                <input type="text" id="searchPin" maxlength="6" />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary" data-i18n="browse_search_btn">Search Donations</button>
+              </div>
+            </form>
+            <div id="availableFoodGrid" class="grid-3"></div>
+          </div>
+        </section>
+
+        <!-- Tab 2: My Requests -->
+        <section class="tab-section" id="myRequestsTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2 data-i18n="ngo_req_heading">My Food Requests</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="refreshNgoBtn" data-i18n="btn_refresh">Refresh</button>
+            </div>
+            <div class="subtab-bar" id="ngoReqSubtabs"></div>
+            <div id="myRequestsContainer"></div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Accepted & Ready Donations -->
+        <section class="tab-section" id="acceptedTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2 data-i18n="ngo_accepted_heading">Accepted &amp; Ready for Pickup</h2>
+            </div>
+            <div id="acceptedContainer"></div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Completed History -->
+        <section class="tab-section" id="completedTab">
+          <div class="dash-panel">
+            <div class="panel-header">
+              <h2 data-i18n="ngo_completed_heading">Completed Pickup History</h2>
+            </div>
+            <div id="completedContainer"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Full Donation Details Modal -->
+  <div class="modal-backdrop" id="donationDetailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="ngoDetailTitle">Donation Details</h3>
+        <button type="button" class="modal-close" id="closeNgoDetailModal">&times;</button>
+      </div>
+      <div class="modal-body" id="ngoDetailBody"></div>
+      <div class="modal-footer" id="ngoDetailFooter"></div>
+    </div>
+  </div>
+
+  <!-- Request Food Modal -->
+  <div class="modal-backdrop" id="requestFoodModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="ngo_modal_req_title">Request Surplus Food</h3>
+        <button type="button" class="modal-close" id="closeRequestModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="requestFormError" class="form-error"></div>
+        <p id="requestFoodSummary" style="margin-top:0;font-weight:600;"></p>
+        <form id="requestFoodForm" class="form-grid">
+          <input type="hidden" id="req_donation_id" />
+          <div class="form-group">
+            <label for="req_quantity"><span data-i18n="ngo_req_qty_label">Requested Quantity</span> * <span id="reqMaxHint" style="font-weight:400;color:var(--ink-muted);"></span></label>
+            <input type="number" id="req_quantity" step="0.01" min="0.1" required />
+          </div>
+          <div class="form-group">
+            <label for="req_beneficiaries" data-i18n="ngo_req_beneficiaries">Number of Beneficiaries (optional)</label>
+            <input type="number" id="req_beneficiaries" min="1" step="1" placeholder="e.g., 40" />
+          </div>
+          <div class="form-group full">
+            <label for="req_pickup_plan" data-i18n="ngo_req_pickup_plan">Pickup Plan / Expected Arrival (optional)</label>
+            <input type="text" id="req_pickup_plan" data-i18n-placeholder="ngo_req_pickup_plan_ph" />
+          </div>
+          <div class="form-group">
+            <label for="req_contact_name"><span data-i18n="ngo_req_contact_name">Pickup Contact Name</span> *</label>
+            <input type="text" id="req_contact_name" required />
+          </div>
+          <div class="form-group">
+            <label for="req_contact_phone"><span data-i18n="ngo_req_contact_phone">Pickup Contact Phone</span> *</label>
+            <input type="tel" id="req_contact_phone" required />
+          </div>
+          <div class="form-group full">
+            <label for="req_message" data-i18n="ngo_req_msg_label">Additional Message to Donor</label>
+            <textarea id="req_message" data-i18n-placeholder="ngo_req_msg_ph"></textarea>
+          </div>
+          <div class="form-group full" style="display:flex;flex-direction:row;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-ghost" id="cancelRequestBtn" data-i18n="btn_cancel">Cancel</button>
+            <button type="submit" id="submitRequestBtn" class="btn btn-primary" data-i18n="ngo_req_submit">Send Food Request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Pickup / Food Received Modal -->
+  <div class="modal-backdrop" id="pickupUpdateModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 data-i18n="confirm_pickup_title">Confirm Pickup / Food Received</h3>
+        <button type="button" class="modal-close" id="closePickupModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="confirmPickupSummary" class="detail-blocks"></div>
+        <div class="info-banner" data-i18n="confirm_pickup_prompt">
+          Please verify that you have physically received the food before completing this request.
+        </div>
+        <form id="pickupUpdateForm" class="form-grid" style="grid-template-columns:1fr;">
+          <input type="hidden" id="pickup_req_id" />
+          <div class="form-group">
+            <label for="pickup_person_name" data-i18n="confirm_pickup_person">Volunteer / Receiver Name (optional)</label>
+            <input type="text" id="pickup_person_name" />
+          </div>
+          <div class="form-group">
+            <label for="pickup_person_phone" data-i18n="confirm_pickup_phone">Receiver Phone (optional)</label>
+            <input type="tel" id="pickup_person_phone" />
+          </div>
+          <div class="form-group">
+            <label for="pickup_notes" data-i18n="confirm_pickup_notes">Handover Notes (optional)</label>
+            <textarea id="pickup_notes"></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button type="button" class="btn btn-ghost" id="cancelPickupBtn" data-i18n="btn_cancel">Cancel</button>
+            <button type="submit" id="savePickupBtn" class="btn btn-primary" data-i18n="confirm_pickup_btn">Confirm Food Received</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/ngo.js"></script>
+</body>
+</html>
